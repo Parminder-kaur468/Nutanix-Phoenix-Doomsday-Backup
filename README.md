@@ -40,3 +40,8 @@ AOS values such as 7.3.1.6 (ESXi) and 7.3.1.9 (AHV) were noted from supplied pro
 
 ## Status and evidence
 Record actual versions, commands, outputs, approvals, storage locations, test dates, and outcomes in the manifest and change records. Do not place credentials, private keys, customer data, or sensitive production inventories in this public repository.
+
+## Portfolio presentation
+
+- **[Open the project portfolio page](docs/index.html)** — project overview, recovery-media architecture, technology highlights, validation model, and safety boundaries.
+- **[Architecture diagram source](docs/architecture-diagram.mmd)** — editable Mermaid architecture diagram.
