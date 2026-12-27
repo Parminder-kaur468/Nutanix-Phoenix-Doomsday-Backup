@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph INPUTS["Release-specific inputs"]
+    AOS["AOS installer package"]
+    HYP["Hypervisor package · AHV or ESXi"]
+    COMP["Compatibility and hardware matrix"]
+  end
+  subgraph BUILD["Controlled Phoenix media build"]
+    METHOD{"Approved build method"}
+    CVM["Suitable Nutanix CVM with Foundation"]
+    FVM["Temporary Foundation VM / appliance"]
+    CHECK["Preflight: versions, capacity, checksums"]
+    GEN["Release-supported Phoenix generation"]
+    ISO["Phoenix ISO artifact"]
+    METHOD --> CVM
+    METHOD --> FVM
+    CVM --> CHECK
+    FVM --> CHECK
+    CHECK --> GEN
+    AOS --> GEN
+    HYP --> GEN
+    COMP --> CHECK
+    GEN --> ISO
+  end
+  subgraph PROTECT["Independent retention and validation"]
+    HASH["SHA-256 and file metadata"]
+    VAULT["External repository outside primary datacentre"]
+    RETRIEVE["Retrieve retained copy"]
+    MATCH["Checksum comparison"]
+    BOOT["Approved compatible-hardware boot test"]
+    REC["Representative recovery workflow test"]
+    ISO --> HASH
+    HASH --> VAULT
+    VAULT --> RETRIEVE
+    RETRIEVE --> MATCH
+    MATCH --> BOOT
+    BOOT --> REC
+  end
+  REC --> EVID["Evidence, approvals and recovery runbook"]
